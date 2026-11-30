@@ -909,7 +909,12 @@ const PolicyManagementPage = defineComponent({
         <DetailPageLayout maxWidth="1024" class="!w-full !h-full flex-1 min-h-0 bg-neutral-surface">
           <!-- Info banner (User Policy only) -->
           <div v-if="isUserPolicy" class="mb-4">
-            <MessageNotification severity="info" detail="When Creating a user policy, only Windows and MacOS can be configured." :closable="false" />
+            <MessageNotification
+              class="w-full"
+              severity="info"
+              title="User policies support Windows and macOS only"
+              detail="When creating a user policy, only Windows and macOS policies can be configured."
+            />
           </div>
 
           <!-- Search toolbar -->

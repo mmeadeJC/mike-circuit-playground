@@ -74,7 +74,7 @@ export const policyManagementListRoute: PolicyMigrationRoute = {
   path: '/policy-management',
   label: 'Policy Management',
   load: () =>
-    import('@/stories/projects/user-scoped-policies/pages/UserScopedPolicies.stories').then(
-      (m) => m.UserScopedPoliciesPage,
+    import('@/stories/projects/mikes-playground/policy-management-circuit-migration/PolicyManagement.stories').then(
+      (m) => m.PolicyManagementPage,
     ),
 };

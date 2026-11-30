@@ -141,8 +141,8 @@ export function mountPolicyMigrationDemo() {
   // Fresh async wrappers per mount — a failed/stuck loader from a prior remount
   // must not be reused.
   const PolicyManagementPage = defineAsyncComponent(() =>
-    import('@/stories/projects/user-scoped-policies/pages/UserScopedPolicies.stories').then(
-      (module) => module.UserScopedPoliciesPage,
+    import('@/stories/projects/mikes-playground/policy-management-circuit-migration/PolicyManagement.stories').then(
+      (module) => module.PolicyManagementPage,
     ),
   );
 

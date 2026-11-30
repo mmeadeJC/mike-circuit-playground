@@ -149,7 +149,7 @@ export function mountPolicyMigrationDemo() {
   const router = createRouter({
     history: createWebHashHistory(),
     routes: [
-      { path: '/', redirect: '/patch-management' },
+      { path: '/', redirect: '/policy-management' },
       {
         path: '/policy-management',
         component: PolicyManagementPage,

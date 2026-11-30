@@ -56,4 +56,10 @@ export const demos = [
       '@/stories/projects/mikes-playground/policy-management-circuit-migration/demo/mountPolicyMigrationDemo.ts',
     mount: 'mountPolicyMigrationDemo',
   },
+  {
+    id: 'na-4792',
+    name: 'Identity Providers — Google IdP (NA-4792)',
+    component:
+      '@/stories/projects/mikes-playground/identity-providers/IdentityProviderDemo.vue',
+  },
 ];

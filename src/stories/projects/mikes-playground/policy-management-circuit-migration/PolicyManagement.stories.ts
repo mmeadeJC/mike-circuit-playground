@@ -6,6 +6,7 @@ import {
   CollapsiblePanel,
   DataTable as CircuitDataTable,
   ActionsToolbar,
+  PageSaveBar,
   SeverityDialog,
   DataTableCellText,
   DataTableCellToken,
@@ -271,7 +272,7 @@ const defaultEnrollmentTypes = [
 const PolicyManagementPage = defineComponent({
   name: 'PolicyManagementPage',
   components: {
-    AppNavigation, PageHeader, CollapsiblePanel, CircuitDataTable, ActionsToolbar, SeverityDialog,
+    AppNavigation, PageHeader, CollapsiblePanel, CircuitDataTable, ActionsToolbar, PageSaveBar, SeverityDialog,
     CheckboxWithLabel, FormField, MessageNotification, LinkText,
     PvButton: Button, PvTag: Tag, PvInputText: InputText, PvTextarea: Textarea,
     PvTabs: Tabs, PvTabList: TabList, PvTab: Tab, PvDivider: Divider, PvMenu: Menu,
@@ -474,6 +475,13 @@ const PolicyManagementPage = defineComponent({
 
     const policyNameChanged = computed(() => policyName.value !== initialPolicyName.value);
 
+    // Floating save bar: show whenever the detail view has unsaved changes.
+    const isDetailDirty = computed(() => {
+      if (!isSaveDisabled.value) return true;
+      return !detailIsEditFlow.value
+        && (policyNameChanged.value || policyNotes.value.trim() !== '' || allowBiometrics.value);
+    });
+
     const isSaveDisabled = computed(() => {
       if (!detailIsEditFlow.value && detailTab.value === 'details') return true;
       if (detailTab.value === 'policy-groups') return selectedPolicyGroups.value.length === 0;
@@ -668,14 +676,19 @@ const PolicyManagementPage = defineComponent({
     }
 
     function handleSave() {
-      if (detailTab.value === 'users' || detailTab.value === 'devices' || (detailTab.value === 'details' && detailIsEditFlow.value)) {
-        successToastMessage.value = `The policy "${detailPolicyTitle.value}" has been saved.`;
-        currentView.value = 'list';
-        setTimeout(() => {
-          showSuccessToast.value = true;
-          setTimeout(() => { showSuccessToast.value = false; }, 4000);
-        }, 1000);
-      }
+      successToastMessage.value = detailIsEditFlow.value
+        ? `The policy "${detailPolicyTitle.value}" has been saved.`
+        : `The policy "${policyName.value || detailPolicyTitle.value}" has been created.`;
+      currentView.value = 'list';
+      setTimeout(() => {
+        showSuccessToast.value = true;
+        setTimeout(() => { showSuccessToast.value = false; }, 4000);
+      }, 1000);
+    }
+
+    function handleDiscardDetail() {
+      policyName.value = initialPolicyName.value;
+      resetDetailState(detailIsEditFlow.value);
     }
 
     function configureTemplate(tpl: DevicePolicyTemplate | (typeof legacyUserPolicyTemplates)[number]) {
@@ -717,7 +730,7 @@ const PolicyManagementPage = defineComponent({
       selectedPolicyGroups, showBoundPolicyGroups, boundPolicyGroupCount,
       selectedDeviceGroups, showBoundDeviceGroups, boundDeviceGroupCount,
       selectedUserGroups, showBoundUserGroups, boundUserGroupCount,
-      isUserPolicy, isDevicePolicy, detailSubtitle, detailTagLabel, isSaveDisabled,
+      isUserPolicy, isDevicePolicy, detailSubtitle, detailTagLabel, isSaveDisabled, isDetailDirty, handleDiscardDetail,
       newPolicyTabs, detailTabs,
       openNewPolicy, openDetail, openDetailFromRow, goToList, handleSave, configureTemplate,
       onNewPolicyOsTabChange,
@@ -1214,11 +1227,14 @@ const PolicyManagementPage = defineComponent({
           </div>
         </div>
 
-        <!-- Footer with Cancel/Save -->
-        <div class="flex items-center justify-end gap-3 px-6 py-3 border-t border-neutral-default_solid bg-neutral-base shrink-0">
-          <PvButton label="Cancel" severity="secondary" variant="text" @click="goToList" />
-          <PvButton :label="detailIsEditFlow ? 'Save' : 'Create Policy'" :disabled="isSaveDisabled" @click="handleSave" />
-        </div>
+        <PageSaveBar
+          :visible="isDetailDirty"
+          message="You have unsaved changes"
+          :saveLabel="detailIsEditFlow ? 'Save' : 'Create Policy'"
+          discardLabel="Cancel"
+          @save="handleSave"
+          @discard="handleDiscardDetail"
+        />
       </div>
 
     </div>

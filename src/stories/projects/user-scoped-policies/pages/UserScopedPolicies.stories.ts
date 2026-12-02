@@ -721,11 +721,12 @@ const UserScopedPoliciesPage = defineComponent({
               </p>
 
               <div class="grid grid-cols-3 gap-4">
-                <div class="border border-neutral-default_solid rounded-lg p-4 flex flex-col gap-3 bg-neutral-base">
-                  <div class="flex items-center gap-2">
+                <div class="relative border border-neutral-default_solid rounded-lg p-4 flex flex-col gap-3 bg-neutral-base">
+                  <!-- Same "NEW" badge as the left navigation (Circuit AppNavigation: 8px type, 12px tall), pinned to the card's top-right corner. leading-none: the nav sets line-height 8px; here it would inherit 20px. -->
+                  <div class="select-none absolute top-4 right-4 bg-purple-500 text-purple-1000 font-bold text-[0.5rem] leading-none py-0.5 px-1 rounded-xs">NEW</div>
+                  <div class="flex items-center gap-2 pr-12">
                     <UsersIcon class="w-5 h-5 text-neutral-base shrink-0" />
                     <span class="text-body-md-bold text-neutral-base">User-Scoped Policies Now Available</span>
-                    <PvTag value="New" severity="success" />
                   </div>
                   <p class="text-body-sm text-neutral-subtle">You can now assign policies directly to users and user groups, in addition to devices and device groups.</p>
                   <div class="flex items-center gap-2 mt-auto">
@@ -884,11 +885,11 @@ const UserScopedPoliciesPage = defineComponent({
                     v-if="'isNew' in tpl && tpl.isNew"
                     :class="navigationNewBadgeClass"
                   >NEW</span>
-                </div>
                   <span
                     v-else-if="'isUpdated' in tpl && tpl.isUpdated"
                     :class="navigationUpdateBadgeClass"
                   >UPDATE</span>
+                </div>
                 <p class="text-body-sm text-neutral-muted truncate">{{ tpl.nameDesc }}</p>
               </div>
               <div class="w-[80px] shrink-0">

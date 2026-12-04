@@ -80,13 +80,15 @@ const StatusTag = defineComponent({
     isDanger(): boolean { return this.statusLabel === 'Suspended' || this.statusLabel === 'Inactive'; },
   },
   template: `
-    <PvTag :severity="isDanger ? 'danger' : 'success'" class="shrink-0">
-      <template #icon>
-        <ExclamationCircleIcon v-if="isDanger" class="size-4" />
-        <CheckCircleIcon v-else class="size-4" />
-      </template>
-      {{ statusLabel }}
-    </PvTag>
+    <div class="pl-4">
+      <PvTag :severity="isDanger ? 'danger' : 'success'" class="shrink-0">
+        <template #icon>
+          <ExclamationCircleIcon v-if="isDanger" class="size-4" />
+          <CheckCircleIcon v-else class="size-4" />
+        </template>
+        {{ statusLabel }}
+      </PvTag>
+    </div>
   `,
 });
 

@@ -165,12 +165,12 @@ const policyColumns = [
 
 const legacyUserPolicyTemplates = [
   { id: 1, name: 'Advanced: Custom Registry K...', nameDesc: 'Enterprise Settings, Configuration', type: 'Agent', description: 'Utilize custom policies to enforce configurations onto your fleet of systems that JumpCloud may not offer in our standard policies' },
-  { id: 2, name: 'Allow the use of Biometrics', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.' },
+  { id: 2, name: 'Allow the use of Biometrics', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.', isNew: true },
   { id: 3, name: 'Advanced: Custom Registry K...', nameDesc: 'Enterprise Settings, Configuration', type: 'Agent', description: 'Utilize custom policies to enforce configurations onto your fleet of systems that JumpCloud may not offer in our standard policies' },
-  { id: 4, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.' },
+  { id: 4, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.', isUpdated: true },
   { id: 5, name: 'Advanced: Custom Registry K...', nameDesc: 'Enterprise Settings, Configuration', type: 'Agent', description: 'Utilize custom policies to enforce configurations onto your fleet of systems that JumpCloud may not offer in our standard policies' },
-  { id: 6, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.' },
-  { id: 7, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.' },
+  { id: 6, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.', isNew: true },
+  { id: 7, name: 'Application Restriction', nameDesc: 'Enterprise Settings, Configuration', type: 'MDM', description: 'This policy defines a list of applications that are explicitly denied from running on the MDM managed devices.', isUpdated: true },
 ];
 
 // ─── Binding Data ──────────────────────────────────────────────────
